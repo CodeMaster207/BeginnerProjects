@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, FloatField, DateField, SubmitField
-from wtforms.validators import DataRequired, Email, Length
+from wtforms.validators import DataRequired, InputRequired, Email, Length
 
 class RegisterForm(FlaskForm):
     email    = StringField('Email', validators=[DataRequired(), Email()])
@@ -14,6 +14,6 @@ class LoginForm(FlaskForm):
 
 class TransactionForm(FlaskForm):
     description = StringField('Description', validators=[DataRequired()])
-    amount      = FloatField('Amount (negative for expense)', validators=[DataRequired()])
+    amount      = FloatField('Amount (negative for expense)', validators=[InputRequired()])
     date        = DateField('Date', validators=[DataRequired()])
     submit      = SubmitField('Add')

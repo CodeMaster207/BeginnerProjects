@@ -3,12 +3,11 @@ from flask_login import LoginManager, login_user, logout_user, login_required, c
 from werkzeug.security import generate_password_hash, check_password_hash
 from models import db, User, Transaction
 from forms import RegisterForm, LoginForm, TransactionForm
-import datetime
 import os
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder='../forms/templates')
 app.config['SECRET_KEY'] = 'change-this-in-production'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(BASE_DIR, 'tracker.db').replace('\\', '/')
 
@@ -25,6 +24,10 @@ def load_user(user_id):
 def register():
     form = RegisterForm()
     if form.validate_on_submit():
+        existing = User.query.filter_by(email=form.email.data).first()
+        if existing:
+            flash('That email is already registered.', 'danger')
+            return render_template('register.html', form=form)
         hashed_pw = generate_password_hash(form.password.data)
         user = User(email=form.email.data, password=hashed_pw)
         db.session.add(user)
