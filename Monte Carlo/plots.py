@@ -1,4 +1,4 @@
-## 2.5 Plot the points
+## Step 2.5 Plot the points
 import matplotlib.pyplot as plt
 import numpy as np
 
